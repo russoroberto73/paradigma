@@ -1,0 +1,11 @@
+@import 'tailwindcss';
+
+#Debug {
+  @apply p-4 border bg-gray-100;
+}
+
+#Azione {
+  button {
+    @apply w-[55px] bg-yellow-500 rounded-full p-2 cursor-pointer;
+  }
+}

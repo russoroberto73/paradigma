@@ -1,0 +1,13 @@
+@import '@/assets/styles/main.css';
+
+#App {
+  h1#TitoloApp {
+    font-family:
+      Freestyle Script,
+      cursive;
+    @apply text-[50px] pl-5 bg-blue-400;
+  }
+  #Menu {
+    @apply shadow-lg pb-[15px] bg-blue-800 m-0;
+  }
+}

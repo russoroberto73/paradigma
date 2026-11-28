@@ -1,0 +1,22 @@
+@import '@/assets/styles/main.css';
+
+#Calendario {
+table {
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border: 1px solid black;
+  padding: 8px;
+  text-align: left;
+}
+
+.Cella {
+  @apply my-3 grid grid-cols-2 gap-2;
+}
+
+#zoom td {
+  @apply align-top;
+}
+}

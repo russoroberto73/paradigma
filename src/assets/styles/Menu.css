@@ -1,0 +1,27 @@
+@import '@/assets/styles/main.css';
+
+#MenuPrincipale {
+  @apply mt-[15px] mb-[25px] border-t-2;
+  button {
+    @apply mx-3 rounded-b-lg px-3 cursor-pointer;
+  }
+  .MenuAttivo {
+    @apply pt-0 rounded-tl-[45px] shadow-[0_6px_0_red] opacity-100;
+  }
+}
+.SubMenu {
+  a {
+    @apply mx-2 rounded-lg px-6 py-3 text-black
+         font-bold
+         shadow-[0_2px_0_#142F4B]
+         transition-all duration-100
+         hover:-translate-y-0.5 opacity-75
+         hover:shadow-[0_6px_0_#142F4B]
+         active:translate-y-1
+         active:shadow-none;
+
+    &.router-link-exact-active {
+      @apply pt-3 rounded-tl-[45px] shadow-[0_6px_0_red] opacity-100;
+    }
+  }
+}
