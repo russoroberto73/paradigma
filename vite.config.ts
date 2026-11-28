@@ -12,12 +12,13 @@ export default defineConfig({
     vueDevTools(),
     tailwindcss()
   ],
+  base: '/paradigma',
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
-  
+
 server: {
   allowedHosts: true,
 }
