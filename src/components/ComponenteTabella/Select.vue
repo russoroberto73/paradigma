@@ -1,6 +1,6 @@
 <template>
-    <select v-model="Use().ObjStore[Object.keys(Use().ItemsStore[0])[n]]" :class="item[Object.keys(item)[n]].Class">
-        <option v-for="(option, index) in item[Object.keys(item)[n]].Array" :key="index" :value="option.value">
+    <select v-model="Use().ObjStore[Object.keys(Use().ItemsStore[0])[n]!]" :class="item[Object.keys(item)[n]!].Class">
+        <option v-for="(option, index) in item[Object.keys(item)[n]!].Array" :key="index" :value="option.value">
             {{ option.text }}
         </option>
     </select>
@@ -8,7 +8,7 @@
 <script setup lang="ts">
     import { Use } from './stores/CostruisciTabella.module'
 
-    const props = defineProps(
+    defineProps(
         {
             item: {
                 type: Object,
@@ -20,6 +20,5 @@
             }
         }
     )
-
 
 </script>

@@ -1,23 +1,23 @@
 <template>
   <div class="h-[90px] text-left overflow-y-auto bg-white px-3 m-3">
-    <label v-for="(option, index) in item[Object.keys(item)[n]].Array" :key="option.value">
+    <label v-for="(option) in item[Object.keys(item)[n]!].Array" :key="option.value">
       {{ Trova(option.Id) }}
       <span class="grid grid-cols-[10px_1fr_40px] gap-2 items-center">
         <input type="checkbox" :value="option.value" :checked="Presente().includes(option.Id)"
-          @click="Add(option.Id, $event.target.checked)" />
+          @click="Add(option.Id, ($event.target as HTMLInputElement).checked)" />
         <span>{{ option.text.replace(/<br\s*\/?>/gi, ' ') }}</span>
         <input type="number" :id="'ordine-' + option.Id"
           :class="!Presente().includes(option.Id) ? '!bg-red-400' : '!bg-blue-400'"
           :disabled="!Presente().includes(option.Id)" :value="TrovaIdOrdine(option.Id)"
-          v-if="Use().ItemsStore[0][Object.keys(Use().ItemsStore[0])[n]].Ordine"
+          v-if="Use().ItemsStore[0][Object.keys(Use().ItemsStore[0])[n]!].Ordine"
           class="w-11 h-5 px-0 border-1 m-1 float-right"
-          @change="Add(option.Id, Object.keys(Use().ItemsStore[0])[n], Number($event.target.value))" />
+          @change="Add(option.Id, Object.keys(Use().ItemsStore[0])[n]!, Number(($event.target as HTMLInputElement | null)?.value ?? 0))" />
       </span>
     </label>
   </div>
 </template>
 <script setup lang="ts">
-  import { onMounted,computed } from 'vue'
+  import { onMounted, computed } from 'vue'
   import { Use } from './stores/CostruisciTabella.module'
 
   const props = defineProps({
@@ -32,22 +32,22 @@
   })
   onMounted(() => {
     //console.log('Component mounted')
-    if (!Use().ObjStore[Object.keys(props.item)[props.n]]) {
+    if (!Use().ObjStore[Object.keys(props.item)[props.n]!]) {
       //console.log('ObjStore does not exist for key:', Object.keys(props.item)[props.n])
       //console.log('Initializing ObjStore for key:', Object.keys(props.item)[props.n])
-      Use().ObjStore[Object.keys(props.item)[props.n]] = []
+      Use().ObjStore[Object.keys(props.item)[props.n]!] = []
     }
   })
-  const Add = (IdText: string, valore: string, ordine?: number) => {
+  const Add = (IdText: string, valore: string | boolean, ordine?: number) => {
     //console.log('Add called with:', IdText, valore, ordine, props.item[Object.keys(props.item)[props.n]].Ordine)
-    const ArrayCampo = Use().ObjStore[Object.keys(props.item)[props.n]] || []
-    const indexIdTest = ArrayCampo.findIndex((el) => el === IdText)
+    const ArrayCampo = Use().ObjStore[Object.keys(props.item)[props.n]!] || []
+    const indexIdTest = ArrayCampo.findIndex((el: unknown) => el === IdText)
     if (valore) {
       //console.log('aggiungi', ordine)
-      if (props.item[Object.keys(props.item)[props.n]].Ordine) {
-        const elenco = Use().ObjStore[Object.keys(props.item)[props.n]]
+      if (props.item[Object.keys(props.item)[props.n]!].Ordine) {
+        const elenco = Use().ObjStore[Object.keys(props.item)[props.n]!]
         //console.log('elenco:', elenco)
-        const idTrovato = elenco.findIndex((el) => el.Id === IdText)
+        const idTrovato = elenco.findIndex((el: { Id: string }) => el.Id === IdText)
         if (idTrovato !== -1) {
           //console.log('idTrovato:', idTrovato)
           elenco[idTrovato].Ordine = ordine
@@ -61,39 +61,37 @@
       ArrayCampo.splice(indexIdTest, 1)
     }
   }
+  /*
   const a = computed(() => {
     return (id: string) => {
 
     }
-  })
+  })*/
   const Presente = computed(() => {
     return (id?: string): string[] => {
+      console.log('Presente called with id:', id)
       const key = Object.keys(Use().ItemsStore[0] ?? {})[props.n]
       let Ritorno: string[] = []
 
-      if (props.item[Object.keys(props.item)[props.n]].Ordine) {
+      if (key === undefined) return []
+
+      if (props.item[Object.keys(props.item)[props.n]!].Ordine) {
         const stored: unknown = Use().ObjStore[key]
 
-        if (Array.isArray(stored)) {
-          Ritorno = stored
-        }
+        if (!Array.isArray(stored)) return []
 
-        Ritorno = Ritorno.map(el => {
-          //console.log('#ordine'+el.Id)
-          const input = document.querySelector<HTMLInputElement>(`#ordine${el.Id}`)
-          //console.log('Input element:', input)
+        return stored.map((el: unknown) => {
+          if (typeof el === 'string') return el
+          if (typeof el !== 'object' || el === null || !('Id' in el) || typeof el.Id !== 'string') return ''
+
+          const input = document.getElementById(`ordine-${el.Id}`) as HTMLInputElement | null
           if (input) {
-            //console.log('Setting input value for', el.Id)
-            input.value = el.Ordine ?? '0'
+            input.value = String(('Ordine' in el ? el.Ordine : undefined) ?? '0')
           }
 
-          return typeof el === 'object' && el !== null ? el.Id : el
-        })
-
-        return Ritorno
+          return el.Id
+        }).filter(Boolean)
       } else {
-        if (key === undefined) return []
-
         const stored: unknown = Use().ObjStore[key]
 
         if (Array.isArray(stored)) {
@@ -119,16 +117,16 @@
   })
   const Trova = (Id: string) => {
     //console.log(Use().ObjStore[Object.keys(props.item)[props.n]].find((el) => el.text === Id));
-    const array = props.item[Object.keys(props.item)[props.n]].Array.find((el) => el.text === Id) || []
-    const trovato = array.map((el) => { if (el.Id === Id) return { ...el, ordine: 0 } })
+    const array = props.item[Object.keys(props.item)[props.n]!].Array.find((el: { text: string }) => el.text === Id) || []
+    const trovato = array.map((el: { Id: string }) => { if (el.Id === Id) return { ...el, ordine: 0 } })
     return trovato.length > 0 ? trovato[0] : ''
   }
 
   const TrovaIdOrdine = (Id: string) => {
-    const elenco = Use().ObjStore[Object.keys(props.item)[props.n]]
+    const elenco = Use().ObjStore[Object.keys(props.item)[props.n]!]
     //console.log('elenco:', elenco)
     if (elenco) {
-      const idTrovato = elenco.findIndex((el) => el.Id === Id)
+      const idTrovato = elenco.findIndex((el: { Id: string }) => el.Id === Id)
       if (idTrovato !== -1) {
         //console.log('idTrovato:', idTrovato)
         return elenco[idTrovato].Ordine

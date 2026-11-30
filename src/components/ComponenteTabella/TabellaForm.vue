@@ -2,26 +2,26 @@
     <td>
         <span v-if="item.Id.Value === 'soloinserimento'">
             <span v-if="Check === 'BTNSalva'">
-                <span v-if="IdAggiungiModificaElimina === item.Id.Value"> <!-- Crea Colonne form-->                    
+                <span v-if="IdAggiungiModificaElimina === item.Id.Value"> <!-- Crea Colonne form-->
                     <CampiModifica :item="item" :n="n" :index="index"  />
                 </span>
-                <div v-else :class="item[Object.keys(item)[n]].Class"> <!-- lettura-->
+                <div v-else :class="item[Object.keys(item)[n]!].Class"> <!-- lettura-->
                     <CampiForzaModifica :item="item" :n="n" :index="index"
-                        v-if="item[Object.keys(item)[n]].ForzaModifica" />
+                        v-if="item[Object.keys(item)[n]!].ForzaModifica" />
                     <Lettura :item="item" :n="n" v-else />
                 </div>
             </span>
             <div v-else-if="n < 6" class="bg-green-500 h-[50px]">
-                {{ item[Object.keys(item)[n]].Value }}
+                {{ item[Object.keys(item)[n]!].Value }}
             </div>
         </span>
         <span v-else>
             <span v-if="IdAggiungiModificaElimina === item.Id.Value"> <!-- Crea Colonne form-->
                 <CampiModifica :item="item" :n="n" :index="index" />
             </span>
-            <div v-else :class="item[Object.keys(item)[n]].Class"> <!-- lettura-->
+            <div v-else :class="item[Object.keys(item)[n]!].Class"> <!-- lettura-->
                 <CampiForzaModifica :item="item" :n="n" :index="index"
-                    v-if="item[Object.keys(item)[n]].ForzaModifica" />
+                    v-if="item[Object.keys(item)[n]!].ForzaModifica" />
                 <Lettura :item="item" :n="n" v-else />
             </div>
         </span>
@@ -56,7 +56,7 @@
             }
         }
     )
-    const { TestModificaElimina } = mymixin(props)
+    //const { TestModificaElimina } = mymixin(props)
 </script>
 
 <style lang="scss" scoped>
