@@ -37,6 +37,11 @@ const router = createRouter({
       path: '/iniziative-fasceorarie',
       name: 'IniziativeFasceOrarie',
       component: () => import('@/views/IniziativeFasceOrarie.vue'),
+    },
+    {
+      path: '/:pathMatch(.*)*',
+      name: 'NotFound',
+      component: () => import('@/views/NotFound.vue')
     }
   ],
 })
