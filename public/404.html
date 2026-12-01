@@ -1,14 +1,19 @@
 <!DOCTYPE html>
-<html lang="it">
-<head>
-  <meta charset="UTF-8">
-  <title>Caricamento...</title>
-  <script>
-    const pagina = location.pathname + location.search + location.hash
-    const destinazione = new URL('/nome-repo/', location.origin)
-    destinazione.searchParams.set('__spa_redirect', pagina)
-    location.replace(destinazione.href)
-  </script>
-</head>
-<body></body>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      const path = window.location.pathname
+      const search = window.location.search
+      const hash = window.location.hash
+
+      sessionStorage.setItem(
+        'redirect',
+        path + search + hash
+      )
+
+      window.location.replace('/paradigma/')
+    </script>
+  </head>
+  <body></body>
 </html>
