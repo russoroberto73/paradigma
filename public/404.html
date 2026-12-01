@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Caricamento...</title>
+  <script>
+    const pagina = location.pathname + location.search + location.hash
+    const destinazione = new URL('/nome-repo/', location.origin)
+    destinazione.searchParams.set('__spa_redirect', pagina)
+    location.replace(destinazione.href)
+  </script>
+</head>
+<body></body>
+</html>
