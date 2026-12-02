@@ -4,7 +4,7 @@
       <h1 id="TitoloApp">Paradigma</h1>
     </header>
     <div id="Menu">
-      <Menu />
+      <Menu /> 
     </div>
     <RouterView />
   </div>
